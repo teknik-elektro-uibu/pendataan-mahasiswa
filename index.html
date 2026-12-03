@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendataan Mahasiswa Bekerja - Teknik Elektro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+  <div class="max-w-3xl mx-auto">
+    <!-- Header Card -->
+    <div class="bg-gradient-to-r from-teal-700 to-teal-600 rounded-t-2xl p-6 sm:p-8 text-white shadow-lg">
+      <div class="inline-block bg-amber-400 text-teal-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+        Program Studi Teknik Elektro
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Formulir Pendataan Mahasiswa Bekerja</h1>
+      <p class="mt-2 text-teal-100 text-sm sm:text-base leading-relaxed">
+        Silakan lengkapi data diri dan status pekerjaan Anda secara akurat untuk keperluan pemetaan akademik, penyesuaian jadwal, dan pelaporan Program Studi.
+      </p>
+    </div>
+
+    <!-- Form Card -->
+    <form id="studentForm" class="bg-white rounded-b-2xl shadow-lg p-6 sm:p-8 space-y-6 border border-slate-100">
+      
+      <!-- Bagian 1: Identitas Mahasiswa -->
+      <div>
+        <h2 class="text-lg font-bold text-teal-800 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+          <span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">1</span>
+          Identitas & Motivasi Mahasiswa
+        </h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+            <input type="text" id="namaLengkap" required placeholder="Contoh: Ahmad Fauzi"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">NIM (Nomor Induk Mahasiswa) <span class="text-red-500">*</span></label>
+            <input type="text" id="nim" required placeholder="Contoh: 230410012"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Angkatan / Tahun Masuk <span class="text-red-500">*</span></label>
+            <select id="angkatan" required
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+              <option value="">-- Pilih Tahun Angkatan --</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Alasan Memilih Teknik Elektro <span class="text-red-500">*</span></label>
+            <textarea id="alasanMemilih" rows="3" required placeholder="Tuliskan alasan atau motivasi Anda memilih Program Studi Teknik Elektro (misal: menunjang karier saat ini, minat di bidang sistem kontrol/kelistrikan, dll.)"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 2: Alamat -->
+      <div>
+        <h2 class="text-lg font-bold text-teal-800 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+          <span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">2</span>
+          Informasi Alamat
+        </h2>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Alamat Sesuai KTP <span class="text-red-500">*</span></label>
+            <textarea id="alamatKtp" rows="2" required placeholder="Jalan, RT/RW, Desa/Kelurahan, Kecamatan, Kota/Kabupaten"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition"></textarea>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-sm font-semibold text-slate-700">Alamat Domisili Saat Ini <span class="text-red-500">*</span></label>
+              <label class="inline-flex items-center text-xs text-teal-700 font-medium cursor-pointer">
+                <input type="checkbox" id="samaDenganKtp" class="rounded border-slate-300 text-teal-600 mr-1.5 focus:ring-teal-500" />
+                Sama dengan alamat KTP
+              </label>
+            </div>
+            <textarea id="alamatDomisili" rows="2" required placeholder="Alamat tempat tinggal saat ini (Kos/Kontrakan/Rumah)"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 3: Status Pekerjaan -->
+      <div>
+        <h2 class="text-lg font-bold text-teal-800 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+          <span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">3</span>
+          Status & Detail Pekerjaan
+        </h2>
+
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Apakah Anda Sudah Bekerja? <span class="text-red-500">*</span></label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center p-3.5 border border-slate-300 rounded-xl cursor-pointer hover:bg-teal-50/50 transition has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50">
+              <input type="radio" name="statusBekerja" value="Sudah Bekerja" required class="text-teal-600 focus:ring-teal-500 mr-3" />
+              <span class="text-sm font-semibold text-slate-800">Ya, Sudah Bekerja</span>
+            </label>
+            <label class="flex items-center p-3.5 border border-slate-300 rounded-xl cursor-pointer hover:bg-slate-50 transition has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50">
+              <input type="radio" name="statusBekerja" value="Belum Bekerja" required class="text-teal-600 focus:ring-teal-500 mr-3" />
+              <span class="text-sm font-semibold text-slate-800">Belum Bekerja</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Panel Dinamis Khusus Mahasiswa yang Sudah Bekerja -->
+        <div id="workDetailsSection" class="hidden fade-in bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Tempat Bekerja (Nama Perusahaan / Instansi) <span class="text-red-500">*</span></label>
+            <input type="text" id="tempatBekerja" placeholder="Contoh: PT PLN (Persero) UP3 Malang / CV Maju Teknik"
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Sektor / Jenis Instansi <span class="text-red-500">*</span></label>
+              <select id="sektorInstansi"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                <option value="">-- Pilih Sektor --</option>
+                <option value="BUMN / BUMD">BUMN / BUMD</option>
+                <option value="Perusahaan Swasta">Perusahaan Swasta</option>
+                <option value="Instansi Pemerintah / ASN / TNI / Polri">Instansi Pemerintah / ASN / TNI / Polri</option>
+                <option value="Wirausaha / Pemilik Usaha">Wirausaha / Pemilik Usaha</option>
+                <option value="Freelance / Kontrak Lepas">Freelance / Kontrak Lepas</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Jabatan / Posisi Kerja <span class="text-red-500">*</span></label>
+              <input type="text" id="jabatan" placeholder="Contoh: Teknisi Maintenance / Staff IT"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Sistem Jam Kerja <span class="text-red-500">*</span></label>
+              <select id="sistemKerja"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                <option value="">-- Pilih Sistem Kerja --</option>
+                <option value="Reguler (Pagi - Sore)">Reguler (Pagi - Sore)</option>
+                <option value="Sistem Shift">Sistem Shift</option>
+                <option value="Fleksibel / Remote">Fleksibel / Remote</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Masa / Lama Bekerja <span class="text-red-500">*</span></label>
+              <select id="lamaBekerja"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                <option value="">-- Pilih Lama Bekerja --</option>
+                <option value="< 6 Bulan">Kurang dari 6 Bulan</option>
+                <option value="6 - 12 Bulan">6 – 12 Bulan</option>
+                <option value="1 - 2 Tahun">1 – 2 Tahun</option>
+                <option value="> 2 Tahun">Lebih dari 2 Tahun</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">
+              Bukti Telah Bekerja (SK Pengangkatan / Surat Keterangan Kerja) <span class="text-red-500">*</span>
+            </label>
+            <input type="file" id="buktiKerja" accept=".pdf,.jpg,.jpeg,.png"
+              class="w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700 border border-slate-300 rounded-xl bg-white p-1.5 cursor-pointer" />
+            <p class="text-xs text-slate-500 mt-1.5">Format yang diterima: <strong>PDF, JPG, atau PNG</strong> (Maksimal ukuran file <strong>5 MB</strong>).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alert Notification -->
+      <div id="alertBox" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+      <!-- Submit Button -->
+      <div class="pt-2">
+        <button type="submit" id="submitBtn"
+          class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+          <span id="btnText">Kirim Data Mahasiswa</span>
+          <svg id="btnSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyf0GLMVJFH3JnbQA_gKPsowvanI2TsAvEJvtu_kNJ9Afia7shngjdO_nb8Mb0gX0QJ/exec";
+
+    const form = document.getElementById("studentForm");
+    const statusRadios = document.querySelectorAll('input[name="statusBekerja"]');
+    const workDetailsSection = document.getElementById("workDetailsSection");
+    const samaDenganKtp = document.getElementById("samaDenganKtp");
+    const alamatKtp = document.getElementById("alamatKtp");
+    const alamatDomisili = document.getElementById("alamatDomisili");
+    const alertBox = document.getElementById("alertBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const btnText = document.getElementById("btnText");
+    const btnSpinner = document.getElementById("btnSpinner");
+
+    const workRequiredIds = ["tempatBekerja", "sektorInstansi", "jabatan", "sistemKerja", "lamaBekerja", "buktiKerja"];
+
+    // Tampilkan/sembunyikan form detail pekerjaan berdasarkan status
+    statusRadios.forEach(radio => {
+      radio.addEventListener("change", (e) => {
+        const isWorking = e.target.value === "Sudah Bekerja";
+        if (isWorking) {
+          workDetailsSection.classList.remove("hidden");
+          workRequiredIds.forEach(id => document.getElementById(id).setAttribute("required", "true"));
+        } else {
+          workDetailsSection.classList.add("hidden");
+          workRequiredIds.forEach(id => document.getElementById(id).removeAttribute("required"));
+        }
+      });
+    });
+
+    // Salin alamat KTP ke Domisili
+    samaDenganKtp.addEventListener("change", (e) => {
+      if (e.target.checked) {
+        alamatDomisili.value = alamatKtp.value;
+        alamatDomisili.setAttribute("readonly", true);
+        alamatDomisili.classList.add("bg-slate-100");
+      } else {
+        alamatDomisili.removeAttribute("readonly");
+        alamatDomisili.classList.remove("bg-slate-100");
+      }
+    });
+
+    alamatKtp.addEventListener("input", () => {
+      if (samaDenganKtp.checked) alamatDomisili.value = alamatKtp.value;
+    });
+
+    function showAlert(message, isSuccess) {
+      alertBox.textContent = message;
+      alertBox.className = `rounded-xl p-4 text-sm font-medium ${
+        isSuccess ? "bg-emerald-50 text-emerald-800 border border-emerald-200" : "bg-red-50 text-red-800 border border-red-200"
+      }`;
+      alertBox.classList.remove("hidden");
+    }
+
+    // Konversi file ke Base64
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = error => reject(error);
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertBox.classList.add("hidden");
+
+      const statusBekerja = document.querySelector('input[name="statusBekerja"]:checked').value;
+      const fileInput = document.getElementById("buktiKerja");
+      let fileBase64 = "";
+      let fileName = "";
+      let fileMimeType = "";
+
+      if (statusBekerja === "Sudah Bekerja" && fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          showAlert("Ukuran file bukti kerja melebihi batas maksimal 5 MB.", false);
+          return;
+        }
+        fileBase64 = await fileToBase64(file);
+        fileName = file.name;
+        fileMimeType = file.type;
+      }
+
+      // Loading state
+      submitBtn.disabled = true;
+      btnText.textContent = "Sedang Mengirim Data...";
+      btnSpinner.classList.remove("hidden");
+
+      const payload = {
+        namaLengkap: document.getElementById("namaLengkap").value.trim(),
+        nim: document.getElementById("nim").value.trim(),
+        angkatan: document.getElementById("angkatan").value,
+        alasanMemilih: document.getElementById("alasanMemilih").value.trim(),
+        alamatKtp: alamatKtp.value.trim(),
+        alamatDomisili: alamatDomisili.value.trim(),
+        statusBekerja: statusBekerja,
+        tempatBekerja: document.getElementById("tempatBekerja").value.trim(),
+        sektorInstansi: document.getElementById("sektorInstansi").value,
+        jabatan: document.getElementById("jabatan").value.trim(),
+        sistemKerja: document.getElementById("sistemKerja").value,
+        lamaBekerja: document.getElementById("lamaBekerja").value,
+        fileBase64: fileBase64,
+        fileName: fileName,
+        fileMimeType: fileMimeType
+      };
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === "success") {
+          showAlert("Terima kasih! Data dan berkas Anda telah berhasil tercatat di sistem Program Studi.", true);
+          form.reset();
+          workDetailsSection.classList.add("hidden");
+          alamatDomisili.removeAttribute("readonly");
+          alamatDomisili.classList.remove("bg-slate-100");
+        } else {
+          showAlert("Terjadi kesalahan saat menyimpan data: " + result.message, false);
+        }
+      } catch (err) {
+        showAlert("Gagal terhubung ke server. Pastikan koneksi internet stabil atau periksa URL Apps Script.", false);
+      } finally {
+        submitBtn.disabled = false;
+        btnText.textContent = "Kirim Data Mahasiswa";
+        btnSpinner.classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
